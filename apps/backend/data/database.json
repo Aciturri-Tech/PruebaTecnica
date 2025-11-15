@@ -8,13 +8,6 @@
       "image": "https://placehold.co/300x150"
     },
     {
-      "id": 2,
-      "name": "Teclado Mecánico",
-      "category": "Periféricos",
-      "price": 59.50,
-      "image": "https://placehold.co/600x200"
-    },
-    {
       "id": 3,
       "name": "Monitor 24\"",
       "category": "Monitores",
@@ -32,9 +25,15 @@
       "id": 5,
       "name": "Webcam HD",
       "category": "Periféricos",
-      "price": 45.00,
+      "price": 45,
+      "image": "https://placehold.co/300x200"
+    },
+    {
+      "id": 6,
+      "name": "Laptop",
+      "category": "Electronics",
+      "price": 999.99,
       "image": "https://placehold.co/300x200"
     }
   ]
 }
-

@@ -33,3 +33,14 @@
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
   gap: $spacing__16; 
 }
+
+.products-page__loading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing__16;
+  padding: $spacing__48 0;
+  color: $color__mid-grey;
+}

@@ -1,14 +1,121 @@
+@use 'sass:color';
 @use '../../styles/abstracts/variables' as *;
 @use '../../styles/abstracts/colors' as *;
 @use '../../styles/base/_typography' as *;
 
 .product-card { 
   background: $color__white; 
+  display: flex; 
+  flex-direction: column;
+  gap: $spacing__16; 
+  padding: $spacing__16; 
+  border: 1px solid $color__light-grey; 
+  border-radius: $border-radius__default; 
+}
+
+.product-card__title {
+  @include title-medium();
+  color: $color__black;
+  margin-bottom: $spacing__8;
+}
+
+.product-card__category {
+  @include body-medium();
+  color: $color__mid-grey;
+  margin-bottom: $spacing__4;
+}
+
+.product-card__media {
+  flex-shrink: 0;
+}
+
+.product-card__image { 
+  width: 120px; 
+  height: 80px; 
+  object-fit: contain; 
+  border-radius: $border-radius__4; 
 }
 
 .product-card__price { 
   @include title-medium(700);
   margin-top: $spacing__8; 
   color: $color__primary;
+}
+
+.product-card__actions {
+  display: flex;
+  gap: $spacing__8;
+  margin-top: $spacing__12;
+}
+
+.product-card__button {
+  @include label-medium();
+  padding: $spacing__8 $spacing__16;
+  border: none;
+  border-radius: $border-radius__4;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing__4;
+
+  &--primary {
+    background: $color__primary;
+    color: $color__white;
+    flex: 1;
+
+    &:hover {
+      background: color.adjust($color__primary, $lightness: -10%);
+    }
+  }
+
+  &--danger {
+    background: $color__accent-red;
+    color: $color__white;
+    padding: $spacing__8;
+    min-width: 40px;
+
+    &:hover {
+      background: color.adjust($color__accent-red, $lightness: -10%);
+    }
+  }
+}
+
+.product-details {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing__16;
+}
+
+.product-details__image {
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: $border-radius__8;
+}
+
+.product-details__info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing__12;
+}
+
+.product-details__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing__8 0;
+  border-bottom: 1px solid $color__light-grey;
+}
+
+.product-details__label {
+  @include body-medium(600);
+  color: $color__mid-grey;
+}
+
+.product-details__value {
+  @include body-medium();
+  color: $color__black;
 }
 

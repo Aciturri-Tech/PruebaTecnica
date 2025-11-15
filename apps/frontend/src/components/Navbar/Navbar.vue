@@ -1,11 +1,11 @@
 <template>
-  <Menubar :model="items" class="navbar">
+  <Menubar :model="items" class="navbar" role="navigation" aria-label="Navegación principal">
     <template #start>
-      <span class="navbar__logo">Mini Product Panel</span>
+      <span class="navbar__logo" role="heading" aria-level="1">Mini Product Panel</span>
     </template>
     <template #end>
-      <div class="navbar__user">
-        <i class="pi pi-user navbar__user-icon"></i>
+      <div class="navbar__user" role="status" aria-label="Usuario actual">
+        <i class="pi pi-user navbar__user-icon" aria-hidden="true"></i>
         <span class="navbar__user-name">{{ userStore.currentUser?.name }}</span>
       </div>
     </template>

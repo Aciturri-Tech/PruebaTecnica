@@ -1,5 +1,7 @@
 <template>
   <div class="app">
+    <Toast position="top-right" />
+    <ConfirmDialog />
     <Navbar />
     <main class="app__main">
       <section class="app__content">
@@ -12,6 +14,8 @@
 
 <script setup>
 import { onMounted } from 'vue'
+import Toast from 'primevue/toast'
+import ConfirmDialog from 'primevue/confirmdialog'
 import Navbar from './components/Navbar/Navbar.vue'
 import DashboardView from './views/dashboardView.vue'
 import ProductsView from './views/productsView.vue'

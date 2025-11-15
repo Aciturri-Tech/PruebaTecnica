@@ -9,12 +9,7 @@ export const productsService = {
    * @returns {Promise<Array>} Lista de productos
    */
   async getAll() {
-    try {
-      return await apiClient.get('/products')
-    } catch (error) {
-      console.error('Error en productsService.getAll:', error)
-      throw error
-    }
+    return await apiClient.get('/products')
   },
 
   /**
@@ -36,12 +31,7 @@ export const productsService = {
    * @returns {Promise<Object>} Producto creado
    */
   async create(product) {
-    try {
-      return await apiClient.post('/products', product)
-    } catch (error) {
-      console.error('Error en productsService.create:', error)
-      throw error
-    }
+    return await apiClient.post('/products', product)
   },
 
   /**
@@ -51,12 +41,7 @@ export const productsService = {
    * @returns {Promise<Object>} Producto actualizado
    */
   async update(id, product) {
-    try {
-      return await apiClient.put(`/products/${id}`, product)
-    } catch (error) {
-      console.error('Error en productsService.update:', error)
-      throw error
-    }
+    return await apiClient.put(`/products/${id}`, product)
   },
 
   /**

@@ -1,9 +1,9 @@
 <template>
   <div class="products-page">
-    <div class="products-page__header">
-      <h2 class="products-page__title">Productos</h2>
+    <header class="products-page__header">
+      <h1 class="products-page__title">Productos</h1>
       <p class="products-page__subtitle">Gestiona tu catálogo de productos</p>
-    </div>
+    </header>
 
     <div class="products-page__controls">
       <ProductFilter :categories="store.categories" v-model:filter="filter" />
@@ -11,7 +11,14 @@
 
     <div class="products-page__grid">
       <template v-if="store.loading">
-        <p>Loading...</p>
+        <div class="products-page__loading">
+          <ProgressSpinner 
+            style="width: 50px; height: 50px" 
+            strokeWidth="4" 
+            animationDuration="1s" 
+          />
+          <p>Cargando productos...</p>
+        </div>
       </template>
 
       <template v-else>
@@ -28,7 +35,8 @@
 </template>
 
 <script setup>
-import { onMounted, computed, ref } from 'vue'
+import { computed, ref } from 'vue'
+import ProgressSpinner from 'primevue/progressspinner'
 import { useProductsStore } from '../stores/products'
 import ProductCard from '../components/ProductCard/ProductCard.vue'
 import ProductFilter from '../components/ProductFilter/ProductFilter.vue'
@@ -36,10 +44,6 @@ import EmptyState from '../components/EmptyState/EmptyState.vue'
 
 const store = useProductsStore()
 const filter = ref('all')
-
-onMounted(() => {
-  store.fetchProducts()
-})
 
 const filtered = computed(() => {
   if (filter.value === 'all') return store.products

@@ -1,7 +1,12 @@
 <template>
-  <div class="product-filter p-flex p-ai-center">
-    <label class="product-filter__label" for="category">Categoria:</label>
-    <select class="product-filter__select" id="category" v-model="localFilter">
+  <div class="product-filter p-flex p-ai-center" role="search">
+    <label class="product-filter__label" for="category-filter">Categoría:</label>
+    <select 
+      class="product-filter__select" 
+      id="category-filter" 
+      v-model="localFilter"
+      aria-label="Filtrar productos por categoría"
+    >
       <option value="all">Todas</option>
       <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
     </select>
