@@ -4,6 +4,8 @@ import App from './App.vue'
 
 // PrimeVue
 import PrimeVue from 'primevue/config'
+import ToastService from 'primevue/toastservice'
+import ConfirmationService from 'primevue/confirmationservice'
 import 'primevue/resources/themes/saga-blue/theme.css'
 import 'primevue/resources/primevue.min.css'
 import 'primeicons/primeicons.css'
@@ -19,6 +21,8 @@ const app = createApp(App)
 const pinia = createPinia()
 app.use(pinia)
 app.use(PrimeVue)
+app.use(ToastService)
+app.use(ConfirmationService)
 
 // Inicializar usuario simulado
 const userStore = useUserStore()

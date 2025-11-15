@@ -1,11 +1,11 @@
 <template>
   <div class="dashboard">
-    <div class="dashboard__header">
-      <h2 class="dashboard__title">Dashboard</h2>
+    <header class="dashboard__header">
+      <h1 class="dashboard__title">Dashboard</h1>
       <p class="dashboard__subtitle">Resumen general de productos</p>
-    </div>
+    </header>
 
-    <div class="dashboard__stats">
+    <section class="dashboard__stats" aria-label="Estadísticas generales">
       <StatCard
         v-for="stat in stats"
         :key="stat.id"
@@ -14,18 +14,18 @@
         :icon="stat.icon"
         :color="stat.color"
       />
-    </div>
+    </section>
 
     <div class="dashboard__sections">
-      <div class="dashboard__section">
-        <h3 class="dashboard__section-title">Categorías más populares</h3>
+      <section class="dashboard__section" aria-labelledby="categories-heading">
+        <h2 id="categories-heading" class="dashboard__section-title">Categorías más populares</h2>
         <CategoryChart :categories="categoryStats" />
-      </div>
+      </section>
 
-      <div class="dashboard__section">
-        <h3 class="dashboard__section-title">Productos recientes</h3>
+      <section class="dashboard__section" aria-labelledby="recent-heading">
+        <h2 id="recent-heading" class="dashboard__section-title">Productos recientes</h2>
         <RecentProducts :products="recentProducts" />
-      </div>
+      </section>
     </div>
   </div>
 </template>
